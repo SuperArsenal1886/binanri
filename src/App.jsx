@@ -14,6 +14,7 @@ import osReviewCh1To2 from "./data/os-review-ch1-2"
 import BubbleNote from "./BubbleNote"
 import cpu from "./data/cpu"
 import storage from "./data/storage"
+import MockExam261 from "./MockExam261"
 const subjects = [
 
   {
@@ -133,6 +134,21 @@ const subjects = [
     id: "Hệ điều hành",
 
     quizzes: [
+
+      {
+        id: "mock-exam",
+        title: "Đề thi thử cuối kì 261",
+        type: "pdf",
+        autoExam: true,
+        documents: [
+          { title: "Mock Exam 01 · Mã đề 101 (50 câu · 90 phút · có đáp án & lời giải)", file: "/pdfs/mock-exam/OS_Mock_Exam_1_English.pdf" },
+          { title: "Mock Exam 02 · Mã đề 102 (50 câu · 90 phút · có đáp án & lời giải)", file: "/pdfs/mock-exam/OS_Mock_Exam_2_English.pdf" },
+          { title: "Mock Exam 03 · Mã đề 103 (50 câu · 90 phút · có đáp án & lời giải)", file: "/pdfs/mock-exam/OS_Mock_Exam_3_English.pdf" },
+          { title: "Mock Exam 04 · Mã đề 104 (50 câu · 90 phút · có đáp án & lời giải)", file: "/pdfs/mock-exam/OS_Mock_Exam_4_English.pdf" },
+          { title: "Mock Exam 05 · Mã đề 105 (50 câu · 90 phút · có đáp án & lời giải)", file: "/pdfs/mock-exam/OS_Mock_Exam_5_English.pdf" },
+          { title: "Mock Exam 06 · Mã đề 106 (50 câu · 90 phút · có đáp án & lời giải)", file: "/pdfs/mock-exam/OS_Mock_Exam_6_English.pdf" },
+        ],
+      },
 
       {
         id: "video",
@@ -586,7 +602,7 @@ export default function App() {
         {/* LAST UPDATED */}
         <div className="text-center mb-5">
           <p className="text-plum-soft text-sm font-medium tracking-wide">
-            Last Updated: 25/11/2026 • 13:13:26 (Storage (chapter 8-10B final exam) added)
+            Last Updated: 12/12/2026 • 08:42:14 (Bộ 6 Đề thi thử cuối kì 261 + Mock Exam tự động 300 câu added)
           </p>
         </div>
 
@@ -697,7 +713,7 @@ export default function App() {
                     {comingSoon
                       ? "Đang chuẩn bị, quay lại sau nhé"
                       : quiz.type === "pdf"
-                        ? `${quiz.documents.length} file${quiz.documents.length > 1 ? "s" : ""}`
+                        ? `${quiz.documents.length} file${quiz.documents.length > 1 ? "s" : ""}${quiz.autoExam ? " · Mock Exam tự động 300 câu" : ""}`
                             : quiz.type === "video"
                               ? `${quiz.documents.length} video${quiz.documents.length > 1 ? "s" : ""}`
                             : quiz.type === "course"
@@ -751,6 +767,27 @@ export default function App() {
                 <p className="text-lg text-plum-soft">Chưa có tài liệu nào được đăng.</p>
               )}
 
+              {selectedQuiz.autoExam && (
+                <div
+                  onClick={() => setScreen("auto-exam")}
+                  className="flex items-center gap-4 mb-4 p-4 sm:p-5 rounded-3xl cursor-pointer group border-2 border-sunflower/40 shadow-sm transition hover:-translate-y-0.5 hover:shadow-lg hover:border-sunflower"
+                  style={{ background: "linear-gradient(90deg, #ffffff, #ffedf5 55%, #ffd3e7)" }}
+                >
+                  <div className="w-12 h-12 flex items-center justify-center rounded-full bg-sunflower text-white text-2xl shrink-0 shadow-md">
+                    👑
+                  </div>
+                  <div className="flex-1">
+                    <span className="block font-[var(--font-display)] text-xl sm:text-2xl font-bold text-sunflower-deep leading-tight">
+                      Mock Exam tự động · 300 câu
+                    </span>
+                    <span className="block text-sm sm:text-base text-plum-soft">
+                      Ra đề ngẫu nhiên, xáo câu & đáp án mỗi lần làm, nộp bài chấm điểm ngay kèm lời giải
+                    </span>
+                  </div>
+                  <span className="hidden sm:inline text-sunflower-deep font-bold text-xl transition group-hover:translate-x-1">→</span>
+                </div>
+              )}
+
               <div className="divide-y divide-blush-deep/60">
                 {selectedQuiz.documents.map((doc, index) => (
                   <div
@@ -772,6 +809,11 @@ export default function App() {
               </div>
             </div>
           </div>
+        )}
+
+        {/* MOCK EXAM TỰ ĐỘNG */}
+        {screen === "auto-exam" && (
+          <MockExam261 onBack={() => setScreen("pdf-list")} />
         )}
 
         {/* PDF VIEW SCREEN */}
